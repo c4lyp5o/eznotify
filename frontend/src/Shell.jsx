@@ -308,7 +308,7 @@ export default function Shell() {
 			>
 				<div className="workspace-brand">
 					<Brand name="eznotify" />
-					<span className="text-[11px] font-normal text-mute">1.0.0</span>
+					<span className="text-[11px] font-normal text-mute">1.0.1</span>
 				</div>
 
 				<nav aria-label="Sections" className="workspace-nav">
