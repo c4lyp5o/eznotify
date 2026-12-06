@@ -4,6 +4,11 @@ All notable changes to eznotify. Versions follow [Semantic Versioning](https://s
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-06
+
+### Changed
+- Dependencies updated to their latest releases, with Biome 2.6.10 as the linter.
+
 ## [1.0.0] - 2026-11-22
 
 ### Security
