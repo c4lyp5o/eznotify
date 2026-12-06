@@ -1,0 +1,28 @@
+# eznotify with Docker Compose. Copy this file, fill in .env, then start it:
+#
+#   cp compose.example.yml compose.yml
+#   cp .env.example .env    (then fill it in)
+#   docker compose up -d
+#
+# It works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load
+# balancer) or none: point the proxy at port 5099. README, "Run behind a
+# reverse proxy", covers HTTPS and client IPs.
+services:
+  eznotify:
+    image: ghcr.io/c4lyp5o/eznotify:latest
+    restart: unless-stopped
+    ports:
+      - "5099:5099"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./eznotify-data:/data
+    # eznotify needs EZNOTIFY_ADMIN_TOKEN and EZNOTIFY_ENCRYPTION_KEY in .env.
+    init: true
+    stop_grace_period: 150s
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
