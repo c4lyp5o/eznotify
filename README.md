@@ -4,7 +4,7 @@ One integration per service. eznotify fans a single request out to many notifica
 
 Supported destinations: **Discord** (webhook or bot token), **Telegram**, **Slack** (incoming webhook), **Pushover**, **ntfy**, **Gotify**, and **Matrix** (unencrypted rooms only).
 
-> **Status: 1.0.1, self-hosted.** Not for public exposure. See [Known limits](#known-limits).
+> **Status: 1.0.2, self-hosted.** Not for public exposure. See [Known limits](#known-limits).
 
 ## Generic outgoing webhooks
 
@@ -41,24 +41,32 @@ does not guarantee inbox delivery. Configure SPF/DKIM/DMARC with your provider.
 Transient failures retry; authentication and permanent 5xx refusals fail terminally.
 A retry after ambiguous acceptance can duplicate mail, as with other transports.
 
-## Docker Compose (recommended)
+## Run with Docker Compose
 
-Use the single `compose.yml`; `compose.yml.example` is an identical copyable
-example, not an overlay. Copy `.env.example` to `.env`, set generated secrets,
-then restrict permissions with `chmod 600 .env`. Validate with
-`docker compose config --quiet`; when ready, build/start with
-`docker compose up -d --build`.
+1. Copy the example compose file and the settings file:
 
-This builds the local source (no dependency on an unpublished registry image),
-persists SQLite in a named volume, drops capabilities and exposes port 5099 only
-to its Docker network and a loopback-only test port (5100). Set `TEST_BIND` to a LAN address explicitly for phone testing; never bind it to a public interface. Set `PROXY_NETWORK` to your existing
-Traefik network (default `traefik_default`). The network must already exist.
+   ```bash
+   cp compose.example.yml compose.yml
+   cp .env.example .env
+   ```
 
-Traefik routing, labels, TLS, middleware and load-balancer specifics are deliberately
-left to the operator. Point your proxy at service `eznotify:5099` on that network.
-No router is automatically enabled. Resource/log bounds are included; filesystem
-quotas, backups and the remaining [release gates](DEVELOPER.md#release-gates) still apply.
-Stop grace is 150 seconds to allow the current delivery batch to drain.
+2. Fill in `.env`: generate the admin token and the encryption key as shown in the file, then run `chmod 600 .env`.
+3. Start it:
+
+   ```bash
+   docker compose up -d
+   ```
+
+You should see eznotify at http://localhost:5099. Its data lives in `./eznotify-data`; back that folder up.
+
+The example drops capabilities, runs read-only and stops with a 150-second grace period so the current delivery batch can drain. Backups and the [release gates](DEVELOPER.md#release-gates) still apply.
+
+## Run behind a reverse proxy
+
+eznotify works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load balancer) or none. Point the proxy at port 5099 of the container.
+
+- **HTTPS**: serve eznotify over HTTPS. Requests carry the admin token.
+- **Client IP**: nothing to set. eznotify does not use the client address.
 
 ## Alternative: Docker CLI
 

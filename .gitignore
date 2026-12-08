@@ -5,3 +5,7 @@ data/
 *.patch
 *.sqlite
 *.sqlite-*
+
+# local Docker Compose deployment (from compose.example.yml)
+compose.yml
+eznotify-data/
