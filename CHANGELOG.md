@@ -4,6 +4,11 @@ All notable changes to eznotify. Versions follow [Semantic Versioning](https://s
 
 ## [Unreleased]
 
+## [1.0.3] - 2027-01-01
+
+### Changed
+- Dependencies updated, including nodemailer 11.
+
 ## [1.0.2] - 2026-12-08
 
 ### Changed
